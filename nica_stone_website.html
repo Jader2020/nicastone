@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nica Stone LLC | Countertops & Cabinets</title>
+  <meta name="description" content="Nica Stone LLC creates custom countertops, waterfall islands, full-height backsplashes, cabinet installs, vanity tops, and detailed finish work for kitchens, bathrooms, and utility spaces." />
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel-2: #1e2430;
+      --soft: #f5f2eb;
+      --muted: #b7becb;
+      --text: #f7f8fb;
+      --line: rgba(255,255,255,0.1);
+      --accent: #d6b37a;
+      --accent-2: #ffffff;
+      --shadow: 0 18px 50px rgba(0,0,0,0.25);
+      --radius: 22px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(214,179,122,0.13), transparent 28%),
+        linear-gradient(180deg, #0c0e12 0%, #11141a 40%, #0f1115 100%);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+
+    .section { padding: 88px 0; }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 8px 14px;
+      border: 1px solid rgba(214,179,122,0.35);
+      border-radius: 999px;
+      color: var(--accent);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(214,179,122,0.08);
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(10,12,16,0.72);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand strong {
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #f3dfbf);
+      color: #17120d;
+      box-shadow: 0 10px 24px rgba(214,179,122,0.25);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-secondary {
+      border-color: var(--line);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+    }
+
+    .hero {
+      padding: 84px 0 48px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .card,
+    .gallery-item,
+    .contact-card,
+    .process-step,
+    .testimonial,
+    .stat {
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-copy {
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      margin-top: 18px;
+      font-size: clamp(2.4rem, 5vw, 5rem);
+      line-height: 0.97;
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin-top: 18px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-points {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .stat {
+      padding: 18px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.25rem;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-card {
+      overflow: hidden;
+      min-height: 100%;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 420px;
+    }
+
+    .hero-card .caption {
+      padding: 18px 22px;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 1.5rem;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.8rem, 3vw, 3rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-top: 14px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 52ch;
+    }
+
+    .services-grid,
+    .process-grid,
+    .testimonial-grid,
+    .gallery-grid,
+    .contact-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .services-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card {
+      padding: 26px;
+    }
+
+    .card h3,
+    .process-step h3,
+    .contact-card h3,
+    .testimonial h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .card p,
+    .process-step p,
+    .testimonial p,
+    .contact-card p,
+    .list li {
+      color: var(--muted);
+    }
+
+    .list {
+      margin: 16px 0 0;
+      padding-left: 18px;
+    }
+
+    .list li + li { margin-top: 8px; }
+
+    .process-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .process-step {
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-number {
+      display: inline-flex;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: rgba(214,179,122,0.14);
+      border: 1px solid rgba(214,179,122,0.25);
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .gallery-grid {
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 90px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      min-height: 220px;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-item:hover img { transform: scale(1.04); }
+
+    .gallery-item .overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 16px;
+      background: linear-gradient(180deg, transparent, rgba(0,0,0,0.82));
+      font-size: 0.94rem;
+      color: #f4f5f8;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .row-2 { grid-row: span 2; }
+    .row-3 { grid-row: span 3; }
+    .row-4 { grid-row: span 4; }
+
+    .testimonial-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .testimonial {
+      padding: 24px;
+    }
+
+    .testimonial .quote {
+      font-size: 1.02rem;
+      margin-bottom: 18px;
+    }
+
+    .testimonial .name {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: stretch;
+    }
+
+    .contact-card {
+      padding: 30px;
+    }
+
+    .contact-details {
+      margin-top: 20px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .contact-photo {
+      min-height: 100%;
+      overflow: hidden;
+    }
+
+    .contact-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 420px;
+    }
+
+    .site-footer {
+      padding: 26px 0 42px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1100px) {
+      .hero-grid,
+      .contact-grid,
+      .services-grid,
+      .testimonial-grid,
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gallery-grid {
+        grid-auto-rows: 80px;
+      }
+
+      .span-7, .span-8, .span-6, .span-5, .span-4 {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .section { padding: 68px 0; }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .hero {
+        padding-top: 42px;
+      }
+
+      .hero-grid,
+      .contact-grid,
+      .services-grid,
+      .testimonial-grid,
+      .process-grid,
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy { padding: 28px; }
+
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .gallery-item,
+      .span-7, .span-8, .span-6, .span-5, .span-4,
+      .row-2, .row-3, .row-4 {
+        grid-column: auto;
+        grid-row: auto;
+        min-height: 260px;
+      }
+
+      .hero-card img,
+      .contact-photo img {
+        min-height: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Nica Stone LLC home">
+        <strong>Nica Stone LLC</strong>
+        <span>Countertops • Cabinets • Detailed Finish Work</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-primary" href="mailto:nicastone2020@outlook.com">Request a Quote</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Precision fabrication & installation</span>
+          <h1>Countertops and cabinets built to look clean, sharp, and custom.</h1>
+          <p class="lead">Nica Stone LLC delivers polished countertop installs, waterfall islands, backsplashes, vanities, laundry tops, and cabinet work with a focus on layout, fit, edge detail, and final presentation.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="mailto:nicastone2020@outlook.com">Email for an Estimate</a>
+            <a class="btn btn-secondary" href="#projects">View Recent Work</a>
+          </div>
+          <div class="hero-points">
+            <div class="stat">
+              <strong>Waterfall edges</strong>
+              <span>Clean mitered transitions and strong visual impact.</span>
+            </div>
+            <div class="stat">
+              <strong>Full-height splash</strong>
+              <span>Seam-conscious layouts for a more finished wall treatment.</span>
+            </div>
+            <div class="stat">
+              <strong>Cabinet pairing</strong>
+              <span>Stone and cabinetry coordinated as one final design.</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img src="WhatsApp Image 2026-04-03 at 11.29.24 PM (1).jpeg" alt="Modern waterfall island countertop by Nica Stone LLC" />
+          <div class="caption">
+            <span>Featured project</span>
+            <span>Large-format waterfall island</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">What we do</span>
+            <h2>Stone and cabinet work designed around the finish.</h2>
+          </div>
+          <p>From compact kitchens to dramatic open-concept spaces, the work shown here highlights precision cuts, waterfall details, integrated sink layouts, backsplash continuity, and coordinated cabinet installations.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="card">
+            <h3>Kitchen countertops</h3>
+            <p>Clean installs for kitchens of all sizes, including perimeter tops, oversized islands, cooktop runs, sink cutouts, and high-visibility edge details.</p>
+            <ul class="list">
+              <li>Quartz and stone layouts</li>
+              <li>Island fabrication and fitting</li>
+              <li>Sink, cooktop, and outlet coordination</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Waterfall islands & statement pieces</h3>
+            <p>Large centerpiece islands finished with wrapped waterfall panels, balanced veining, and crisp transitions that elevate the whole room.</p>
+            <ul class="list">
+              <li>Mitered waterfall fabrication</li>
+              <li>Feature islands for open layouts</li>
+              <li>Showpiece stone presentation</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h3>Cabinets, vanities & utility spaces</h3>
+            <p>Coordinated cabinet and top installations for kitchens, bathrooms, and laundry rooms, with attention to alignment, proportions, and usable space.</p>
+            <ul class="list">
+              <li>Cabinet installation and pairing</li>
+              <li>Vanity tops and sinks</li>
+              <li>Laundry counters and work surfaces</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Technique</span>
+            <h2>A clean process from slab to finished room.</h2>
+          </div>
+          <p>The site is built to promote craftsmanship: selection, layout, fabrication, installation, and final visual balance between stone, cabinets, appliances, and surrounding finishes.</p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-step">
+            <div class="step-number">01</div>
+            <h3>Material selection</h3>
+            <p>Choose slabs and cabinet combinations that match the room, lighting, flooring, and overall style direction.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-number">02</div>
+            <h3>Layout planning</h3>
+            <p>Plan seams, veining direction, backsplash flow, edge conditions, and key visual focal points before cutting begins.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-number">03</div>
+            <h3>Precise installation</h3>
+            <p>Fit each piece carefully around walls, corners, appliances, sinks, and islands for a clean finished appearance.</p>
+          </article>
+          <article class="process-step">
+            <div class="step-number">04</div>
+            <h3>Final finish</h3>
+            <p>Deliver a project that looks intentional from every angle, especially in the details clients notice up close.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Recent work</span>
+            <h2>Real projects, real finishes.</h2>
+          </div>
+          <p>These images are referenced from the same directory as this page, making it easy to swap, add, or reorganize project photos later.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item span-7 row-4">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.24 PM (1).jpeg" alt="Large quartz waterfall island with integrated cooktop" />
+            <figcaption class="overlay">Waterfall island with integrated cooktop and bold full-wrap presentation.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-5 row-2">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.24 PM (2).jpeg" alt="Kitchen perimeter counters and wood cabinetry" />
+            <figcaption class="overlay">Perimeter countertop and backsplash pairing with warm wood cabinets.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-5 row-2">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.24 PM (3).jpeg" alt="Finished island view with waterfall stone cladding" />
+            <figcaption class="overlay">Finished waterfall sides with clean lines and strong room presence.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-4 row-3">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.23 PM (1).jpeg" alt="White kitchen with wraparound countertops" />
+            <figcaption class="overlay">Bright wraparound kitchen layout with coordinated stone surfaces.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-4 row-3">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.23 PM (2).jpeg" alt="High-ceiling kitchen and peninsula countertop" />
+            <figcaption class="overlay">Peninsula countertop shaping a practical and open kitchen flow.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-4 row-3">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.23 PM (3).jpeg" alt="Vanity with integrated sinks and stone backsplash" />
+            <figcaption class="overlay">Bathroom vanity top with integrated sinks and matching backsplash return.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-6 row-3">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.23 PM (4).jpeg" alt="Compact kitchen with island and light stone countertop" />
+            <figcaption class="overlay">Compact kitchen with island centerpiece and balanced neutral palette.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-6 row-3">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.23 PM (5).jpeg" alt="Dark slab bookmatch display" />
+            <figcaption class="overlay">Statement slab selection with dramatic veining and mirror layout potential.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-6 row-3">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.23 PM (6).jpeg" alt="Countertop slab on trailer ready for transport" />
+            <figcaption class="overlay">Fabricated slab transport with clean white speckled finish.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-6 row-3">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.23 PM (7).jpeg" alt="Laundry room countertop with sink" />
+            <figcaption class="overlay">Laundry room worktop with sink and waterfall-style support detail.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-6 row-3">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.22 PM.jpeg" alt="Finished kitchen sink wall with white cabinets" />
+            <figcaption class="overlay">Finished sink wall with white cabinetry, dark hardware, and bright counters.</figcaption>
+          </figure>
+
+          <figure class="gallery-item span-6 row-3">
+            <img src="WhatsApp Image 2026-04-03 at 11.29.22 PM (1).jpeg" alt="Kitchen remodel with beige island countertop" />
+            <figcaption class="overlay">Kitchen remodel featuring a warm-toned island countertop and custom cabinetry.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Why this work stands out</span>
+            <h2>The details sell the project.</h2>
+          </div>
+          <p>This portfolio emphasizes the techniques homeowners notice: waterfall wraps, crisp seam planning, matching backsplashes, strong cabinet-to-top proportion, and a polished final look in both modern and transitional spaces.</p>
+        </div>
+
+        <div class="testimonial-grid">
+          <article class="testimonial">
+            <h3>Sharp visual alignment</h3>
+            <p class="quote">Stone, cabinets, appliances, and walls read as one finished composition instead of separate pieces installed at different times.</p>
+            <div class="name">Designed for clean presentation</div>
+          </article>
+          <article class="testimonial">
+            <h3>Feature-worthy islands</h3>
+            <p class="quote">Large waterfall islands become the centerpiece of the room, especially when the slab pattern is allowed to lead the design.</p>
+            <div class="name">Built to make an impact</div>
+          </article>
+          <article class="testimonial">
+            <h3>Beyond kitchens</h3>
+            <p class="quote">The same craftsmanship carries into bathrooms, laundry rooms, utility counters, and other spaces where durable surfaces still need to look refined.</p>
+            <div class="name">Versatile finish work</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card">
+          <span class="eyebrow">Contact</span>
+          <h2 style="margin-top:14px; font-size:clamp(1.8rem,3vw,3rem); line-height:1; letter-spacing:-0.03em;">Start your countertop or cabinet project.</h2>
+          <p style="margin-top:14px;">For kitchens, bathrooms, laundry rooms, islands, waterfall details, cabinet work, and custom surface installations, contact Nica Stone LLC for pricing and project discussion.</p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <span>Company</span>
+              <a href="mailto:nicastone2020@outlook.com">Nica Stone LLC</a>
+            </div>
+            <div class="contact-item">
+              <span>Email</span>
+              <a href="mailto:nicastone2020@outlook.com">nicastone2020@outlook.com</a>
+            </div>
+            <div class="contact-item">
+              <span>Services</span>
+              Countertops, cabinets, islands, backsplashes, vanities, utility tops
+            </div>
+          </div>
+
+          <div class="hero-actions" style="margin-top:24px;">
+            <a class="btn btn-primary" href="mailto:nicastone2020@outlook.com?subject=Estimate%20Request%20for%20Nica%20Stone%20LLC">Request an Estimate</a>
+            <a class="btn btn-secondary" href="#top">Back to Top</a>
+          </div>
+        </div>
+
+        <div class="contact-card contact-photo">
+          <img src="WhatsApp Image 2026-04-03 at 11.29.15 PM.jpeg" alt="Countertop installation in progress by Nica Stone LLC" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© <span id="year"></span> Nica Stone LLC</div>
+      <div>Countertops • Cabinets • Waterfall Islands • Vanities</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
